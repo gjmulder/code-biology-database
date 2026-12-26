@@ -215,10 +215,10 @@ mysqldump --single-transaction --no-tablespaces … codebiology | gzip > codebio
 
 Always detach via `nohup` and pipe to a log — downloads take 10+ minutes and a
 dropped SSH session kills an attached transfer. Any env with `huggingface_hub`
-works (the old `vllm` conda env does):
+works (`embedgemma` does; the old `vllm` env was deleted 2026-12-26):
 
 ```bash
-ssh asushimu 'nohup /home/mulderg/anaconda3/envs/vllm/bin/python -c "
+ssh asushimu 'nohup /home/mulderg/anaconda3/envs/embedgemma/bin/python -c "
 import os; os.environ[\"HF_HOME\"]=\"/data/hfcache\"
 from huggingface_hub import snapshot_download
 snapshot_download(repo_id=\"<org>/<repo>\", local_dir=\"/data/vllm/<dir>\", max_workers=2)
